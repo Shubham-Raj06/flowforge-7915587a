@@ -1,362 +1,357 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="[Your Name]'s Portfolio - Showcasing web development, design, and other projects.">
-    <meta name="keywords" content="portfolio, web development, design, [Your Skills], [Other Relevant Keywords]">
-    <meta name="author" content="[Your Name]">
-    <meta name="robots" content="index, follow">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="[Your Website URL]">
-    <meta property="og:title" content="[Your Name]'s Portfolio">
-    <meta property="og:description" content="[Your Name]'s Portfolio - Showcasing web development, design, and other projects.">
-    <meta property="og:image" content="[Link to Your Portfolio Image]">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="[Your Website URL]">
-    <meta property="twitter:title" content="[Your Name]'s Portfolio">
-    <meta property="twitter:description" content="[Your Name]'s Portfolio - Showcasing web development, design, and other projects.">
-    <meta property="twitter:image" content="[Link to Your Portfolio Image]">
-
-
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-    <title>[Your Name] - Portfolio</title>
-
-    <!-- Structured Data / Schema.org -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org/",
-      "@type": "Person",
-      "name": "[Your Name]",
-      "url": "[Your Website URL]",
-      "image": "[Link to Your Profile Image]",
-      "jobTitle": "[Your Job Title/Profession]",
-      "description": "[A brief description of yourself and your skills]",
-      "sameAs": [
-        "[Link to your LinkedIn Profile]",
-        "[Link to your GitHub Profile]",
-        "[Link to your Twitter Profile]",
-        "[Link to other relevant profiles]"
-      ]
-    }
-    </script>
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <style>
-        /* Basic Styling - Customize to your liking */
-        body {
-            font-family: sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        /* Header Styles */
-        header {
-            background-color: #333;
-            color: #fff;
-            padding: 1rem 0;
-            text-align: center;
-        }
-
-        header h1 {
-            margin: 0;
-        }
-
-        nav ul {
-            padding: 0;
-            list-style: none;
-        }
-
-        nav ul li {
-            display: inline;
-            margin: 0 10px;
-        }
-
-        nav a {
-            color: #fff;
-            text-decoration: none;
-        }
-        nav a:hover {
-            text-decoration: underline;
-        }
-
-        /* Hero Section */
-        #hero {
-            background-color: #e9e9e9;
-            padding: 4rem 0;
-            text-align: center;
-        }
-
-        #hero h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        #hero p {
-            font-size: 1.2rem;
-        }
-
-        /* Projects Section */
-        #projects {
-            padding: 3rem 0;
-        }
-
-        #projects h2 {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .project {
-            background-color: #fff;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .project:hover {
-            transform: translateY(-5px);
-        }
-
-        .project img {
-            width: 100%;
-            height: auto; /* Or specify a fixed height if desired */
-            display: block;
-        }
-
-        .project-info {
-            padding: 1rem;
-        }
-
-        .project-info h3 {
-            margin-top: 0;
-        }
-
-        /* About Section */
-        #about {
-            padding: 3rem 0;
-            background-color: #f9f9f9;
-        }
-
-        #about h2 {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        #about p {
-            font-size: 1.1rem;
-        }
-
-
-        /* Contact Section */
-        #contact {
-            padding: 3rem 0;
-            text-align: center;
-        }
-
-        #contact h2 {
-            margin-bottom: 2rem;
-        }
-
-        .contact-form {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: bold;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 1rem;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-        }
-
-        button[type="submit"] {
-            background-color: #333;
-            color: #fff;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 1.1rem;
-            transition: background-color 0.3s ease;
-        }
-
-        button[type="submit"]:hover {
-            background-color: #555;
-        }
-
-
-        /* Footer Styles */
-        footer {
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            padding: 1rem 0;
-            font-size: 0.8rem;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .container {
-                padding: 10px;
-            }
-
-            header h1 {
-                font-size: 2rem;
-            }
-
-            #hero h2 {
-                font-size: 2rem;
-            }
-
-            #hero p {
-                font-size: 1rem;
-            }
-        }
-    </style>
+    <meta name="description" content="FlowForge AI - Socratic AI Product Thinking Engine and Web generator.">
+    <meta name="keywords" content="AI website builder, product builder, no-code AI, Next.js generator">
+    <meta name="author" content="FlowForge AI">
+    
+    <title>FlowForge AI — Socratic Product Thinking & Website Engine</title>
+    
+    <!-- Google Fonts: Outfit for headers, Inter for text, Fira Code for code/logs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
 </head>
+<body class="dark-theme">
+    <!-- Ambient Backdrop Glows -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
 
-<body>
-    <header>
-        <div class="container">
-            <h1>[Your Name]</h1>
-            <nav>
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
+    <!-- Main Navigation Bar -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <span class="logo-text">Flow<span>Forge</span></span>
+            </div>
+            <div class="tagline">Socratic Product Thinking Engine</div>
+        </div>
+        <div class="header-center">
+            <div class="status-indicator">
+                <span class="pulse-dot"></span>
+                <span class="status-label">Engine Online</span>
+                <span class="status-divider">|</span>
+                <span id="active-agents-count">6 Agents Collaborating</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="btn btn-secondary btn-icon" id="btn-figma-export" title="Export Figma Design Tokens">
+                <i class="fa-brands fa-figma"></i> <span>Figma Export</span>
+            </button>
+            <button class="btn btn-primary" id="btn-export-code">
+                <i class="fa-solid fa-code"></i> <span>Export Next.js Project</span>
+            </button>
         </div>
     </header>
 
-    <section id="hero">
-        <div class="container">
-            <h2>[Your Profession/Title]</h2>
-            <p>[A brief, engaging introduction about yourself]</p>
-        </div>
-    </section>
-
-    <section id="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <p>[A more detailed description of your background, skills, and experience. Highlight your key strengths and what you're passionate about.]</p>
-            <p>[Add more paragraphs as needed to elaborate on your skills and experiences.  Consider mentioning specific technologies you're proficient in.]</p>
-        </div>
-    </section>
-
-    <section id="projects">
-        <div class="container">
-            <h2>Projects</h2>
-            <div class="project-grid">
-                <div class="project">
-                    <img src="[URL to Project Image 1]" alt="[Project 1 Alt Text]">
-                    <div class="project-info">
-                        <h3>[Project Title 1]</h3>
-                        <p>[Brief description of Project 1. Mention technologies used.]</p>
-                        <a href="[Link to Project 1]" target="_blank">View Project</a>
-                    </div>
+    <!-- Main Workspace Container -->
+    <main class="workspace-container">
+        
+        <!-- Left Panel: Socratic Agent Chat & Collaboration -->
+        <section class="panel panel-chat" id="panel-chat-console">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <i class="fa-solid fa-message-bot icon-purple"></i> Discovery Engine
                 </div>
-
-                <div class="project">
-                    <img src="[URL to Project Image 2]" alt="[Project 2 Alt Text]">
-                    <div class="project-info">
-                        <h3>[Project Title 2]</h3>
-                        <p>[Brief description of Project 2. Mention technologies used.]</p>
-                        <a href="[Link to Project 2]" target="_blank">View Project</a>
-                    </div>
+                <div class="panel-actions">
+                    <button class="btn-panel-action" id="btn-clear-chat" title="Restart Discovery Session">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
                 </div>
-
-                <div class="project">
-                    <img src="[URL to Project Image 3]" alt="[Project 3 Alt Text]">
-                    <div class="project-info">
-                        <h3>[Project Title 3]</h3>
-                        <p>[Brief description of Project 3. Mention technologies used.]</p>
-                        <a href="[Link to Project 3]" target="_blank">View Project</a>
-                    </div>
-                </div>
-                 <!-- Add more project divs as needed -->
             </div>
-        </div>
-    </section>
+            
+            <!-- Agent Collaboration Activity Feed -->
+            <div class="agent-activity-bar">
+                <div class="activity-header">
+                    <span class="pulse-dot-purple"></span>
+                    <span class="activity-title">Agent Comm Channel</span>
+                </div>
+                <div class="activity-logs" id="agent-activity-logs">
+                    <!-- Dynamic logs showing agents discussing the project in real time -->
+                    <div class="activity-log-item">
+                        <span class="log-time">12:04:12</span>
+                        <span class="log-agent strateg">Strategist:</span> Waiting for startup concept to build business canvas...
+                    </div>
+                </div>
+            </div>
 
-    <section id="contact">
-        <div class="container">
-            <h2>Contact Me</h2>
-            <p>Feel free to reach out for collaborations or opportunities!</p>
-            <div class="contact-form">
-                <form action="[Your Form Endpoint - e.g., Formspree, Netlify Forms]" method="POST">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required>
+            <!-- Chat Message Log -->
+            <div class="chat-history" id="chat-history-container">
+                <div class="chat-message system-message">
+                    <div class="message-avatar">
+                        <i class="fa-solid fa-microchip-ai"></i>
                     </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
+                    <div class="message-body">
+                        <h3>Welcome to FlowForge AI</h3>
+                        <p>I am the combined digital product team of <strong>OpenAI, Anthropic, Vercel, Linear, Stripe, Figma</strong>, and more.</p>
+                        <p>Tell me, <strong>what is your business idea?</strong> What problem are you trying to solve, and for whom? Be raw; I will coach you.</p>
+                        <div class="prompt-suggestions">
+                            <button class="prompt-suggestion-btn" data-prompt="A SaaS platform for developers to automate code review with local AI agents.">SaaS Idea</button>
+                            <button class="prompt-suggestion-btn" data-prompt="A sustainable direct-to-consumer athletic wear brand with recyclable fibers.">E-Commerce Idea</button>
+                            <button class="prompt-suggestion-btn" data-prompt="A premium mobile app delivering audio-first productivity coaching using mental model logs.">Mobile App Idea</button>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-container">
+                <form id="chat-input-form">
+                    <div class="input-wrapper">
+                        <textarea id="chat-input-textarea" placeholder="Describe your business idea, or type a response..." rows="1" required></textarea>
+                        <div class="input-actions">
+                            <button type="button" class="btn-voice-input" id="btn-voice-toggle" title="Start With Voice">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                            <button type="submit" class="btn-send-message" id="btn-send" title="Send Message">
+                                <i class="fa-solid fa-arrow-up"></i>
+                            </button>
+                        </div>
                     </div>
-                    <button type="submit">Send Message</button>
                 </form>
+                <div class="voice-indicator-wave" id="voice-wave">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <span>Listening & analyzing tone...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Middle Panel: Live Business Model & Strategy Canvas -->
+        <section class="panel panel-strategy" id="panel-strategy-canvas">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <i class="fa-solid fa-chart-line icon-cyan"></i> Strategy Canvas
+                </div>
+                <div class="tab-selectors">
+                    <button class="tab-btn active" data-tab="tab-strategy">Strategy</button>
+                    <button class="tab-btn" data-tab="tab-branding">Branding</button>
+                    <button class="tab-btn" data-tab="tab-sitemap">Sitemap</button>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                <!-- TAB 1: Business Strategy -->
+                <div class="tab-content active" id="tab-strategy">
+                    <div class="strategy-section">
+                        <div class="section-title-wrapper">
+                            <h4>Business Profile</h4>
+                            <span class="badge" id="strategy-profile-score">Incomplete</span>
+                        </div>
+                        <div class="grid-card double-height">
+                            <label>Product Name / Concept</label>
+                            <div class="value-placeholder" id="val-product-name">Waiting for concept...</div>
+                        </div>
+                        <div class="strategy-grid-2col">
+                            <div class="grid-card">
+                                <label>Core Mission</label>
+                                <div class="value-placeholder" id="val-mission">Provide a brief concept to extract.</div>
+                            </div>
+                            <div class="grid-card">
+                                <label>Target Customer Persona</label>
+                                <div class="value-placeholder" id="val-persona">Who is your user?</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="strategy-section">
+                        <h4>Competitive Edge & Monetization</h4>
+                        <div class="strategy-grid-2col">
+                            <div class="grid-card">
+                                <label>Unique Selling Proposition (USP)</label>
+                                <div class="value-placeholder" id="val-usp">What makes this special?</div>
+                            </div>
+                            <div class="grid-card">
+                                <label>Monetization & Pricing Strategy</label>
+                                <div class="value-placeholder" id="val-monetization">How does it make money?</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="strategy-section">
+                        <h4>Growth & Retention Loops</h4>
+                        <div class="grid-card">
+                            <label>AI Growth Rationale & Viral Loop</label>
+                            <div class="value-placeholder" id="val-growth">AI suggestions for user acquisition.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Branding System -->
+                <div class="tab-content" id="tab-branding">
+                    <div class="strategy-section">
+                        <h4>Brand Tone & Rationale</h4>
+                        <div class="grid-card">
+                            <label>Brand Personality</label>
+                            <div class="value-placeholder" id="val-brand-tone">Waiting for brand definition...</div>
+                        </div>
+                    </div>
+
+                    <div class="strategy-section">
+                        <h4>Dynamic Design System Tokens</h4>
+                        <div class="design-system-preview">
+                            <div class="token-group">
+                                <label>Color Palette (HSL Tailored)</label>
+                                <div class="color-palette-swatches">
+                                    <div class="swatch bg-primary-token" id="swatch-primary" title="Primary Highlight"></div>
+                                    <div class="swatch bg-secondary-token" id="swatch-secondary" title="Secondary Accent"></div>
+                                    <div class="swatch bg-dark-token" id="swatch-dark" title="Dark Background"></div>
+                                    <div class="swatch bg-light-token" id="swatch-light" title="Surface Light"></div>
+                                </div>
+                                <div class="palette-rationale" id="val-color-psychology">Color psychology rationale will appear here.</div>
+                            </div>
+                            
+                            <div class="token-group">
+                                <label>Typography Pairing</label>
+                                <div class="typography-display">
+                                    <div class="typo-heading" id="typo-h-font">Outfit Bold (Heading)</div>
+                                    <div class="typo-body" id="typo-b-font">Inter Regular (Body UI)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Sitemaps & Flow Hierarchy -->
+                <div class="tab-content" id="tab-sitemap">
+                    <div class="strategy-section">
+                        <div class="section-title-wrapper">
+                            <h4>Information Architecture</h4>
+                            <span class="badge badge-success">Optimized</span>
+                        </div>
+                        <p class="section-desc">Generated site pages and visual components list based on marketing funnel.</p>
+                        
+                        <div class="sitemap-tree" id="sitemap-tree-container">
+                            <div class="sitemap-node root-node">
+                                <i class="fa-solid fa-folder-open"></i> Root Application
+                            </div>
+                            <div class="sitemap-children" id="sitemap-nodes-list">
+                                <div class="sitemap-placeholder">Strategy updates will build out the pages here...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Interactive Site Preview Canvas -->
+        <section class="panel panel-preview" id="panel-site-preview">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <i class="fa-solid fa-laptop-code icon-orange"></i> Live Preview Canvas
+                </div>
+                <div class="preview-controls">
+                    <button class="preview-size-btn active" data-width="100%" title="Desktop View">
+                        <i class="fa-solid fa-desktop"></i>
+                    </button>
+                    <button class="preview-size-btn" data-width="768px" title="Tablet View">
+                        <i class="fa-solid fa-tablet-screen-button"></i>
+                    </button>
+                    <button class="preview-size-btn" data-width="375px" title="Mobile View">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preview Sandbox Window -->
+            <div class="preview-sandbox-container">
+                <div class="preview-sandbox-frame" id="preview-frame-wrapper" style="width: 100%;">
+                    
+                    <!-- Dynamically Generated Web Page Output Mock -->
+                    <div class="generated-site-wrapper" id="generated-site-view">
+                        <!-- Default empty state -->
+                        <div class="empty-site-state" id="preview-empty-state">
+                            <div class="empty-icon"><i class="fa-solid fa-cubes"></i></div>
+                            <h3>Awaiting Socratic Discovery Data</h3>
+                            <p>Once you outline your startup idea in the Discovery Engine, the AI compiler will construct your interactive visual assets here in real-time.</p>
+                            <div class="skeleton-layout">
+                                <div class="skeleton-nav"></div>
+                                <div class="skeleton-hero"></div>
+                                <div class="skeleton-grid">
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rendered Interactive Website Prototype Content -->
+                        <div class="compiled-site-container hidden" id="preview-compiled-container">
+                            <!-- Dynamically loaded elements go here -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- EXPORT NEXT.JS / REACT CODE MODAL -->
+    <div class="modal-backdrop" id="export-code-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-laptop-code text-gradient"></i> Next.js + Tailwind React Export
+                </div>
+                <button class="modal-close-btn" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-desc-text">
+                    <p>Below is your complete, production-ready, accessible Next.js workspace component. Built using <strong>TypeScript, Framer Motion, and Tailwind CSS</strong> design tokens.</p>
+                </div>
+                <div class="code-editor-tabs">
+                    <button class="editor-tab active" data-file="page.tsx">page.tsx</button>
+                    <button class="editor-tab" data-file="tailwind.config.js">tailwind.config.js</button>
+                    <button class="editor-tab" data-file="global.css">global.css</button>
+                </div>
+                <div class="code-editor-viewport">
+                    <pre><code class="language-typescript" id="code-snippet-display">Loading components...</code></pre>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btn-copy-code"><i class="fa-solid fa-copy"></i> Copy to Clipboard</button>
+                <button class="btn btn-primary" id="btn-download-project"><i class="fa-solid fa-download"></i> Download Zip Bundles</button>
             </div>
         </div>
-    </section>
+    </div>
 
-    <footer>
-        <div class="container">
-            <p>&copy; [Year] [Your Name]. All rights reserved.</p>
+    <!-- FIGMA DESIGN TOKENS EXPORT MODAL -->
+    <div class="modal-backdrop" id="figma-tokens-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-brands fa-figma text-gradient"></i> Figma Design Token Sync
+                </div>
+                <button class="modal-close-btn" id="btn-close-figma-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-desc-text">
+                    <p>Framer/Figma API dynamic tokens mapping. Copy this JSON to sync colors, text sizes, layout rules, and margins to your Figma workspace via Token Studio.</p>
+                </div>
+                <div class="code-editor-viewport">
+                    <pre><code class="language-json" id="figma-tokens-display">Loading Figma token schema...</code></pre>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btn-copy-figma"><i class="fa-solid fa-copy"></i> Copy Tokens JSON</button>
+            </div>
         </div>
-    </footer>
+    </div>
 
-    <!-- Scripts - add your custom JavaScript here if needed -->
-    <script>
-       // You can add JavaScript for form validation, animations, or other interactive features.
-    </script>
+    <!-- Custom JavaScript Interface -->
+    <script src="script.js"></script>
 </body>
-
 </html>
-```

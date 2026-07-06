@@ -1,0 +1,6 @@
+backend/portfolio.db
+backend/__pycache__/
+*.db
+__pycache__/
+.DS_Store
+node_modules/
