@@ -1,4 +1,3 @@
-```python
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,9 +7,11 @@ from sqlalchemy.orm import sessionmaker, Session
 from passlib.context import CryptContext
 from datetime import datetime, timedelta
 from typing import Annotated
+from pydantic import BaseModel
 import os
 import secrets
 import jwt
+import json
 
 # Database Configuration
 DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./portfolio.db")  # Default to SQLite for simplicity
@@ -39,6 +40,22 @@ class User(Base):
     hashed_password = Column(String)
     email = Column(String, unique=True, index=True)
     is_active = Column(Boolean, default=True)
+
+
+class Project(Base):
+    __tablename__ = "projects"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String)
+    mission = Column(String)
+    persona = Column(String)
+    usp = Column(String)
+    monetization = Column(String)
+    growth = Column(String)
+    brand_tone = Column(String)
+    colors = Column(String)  # JSON-serialized dictionary of HSL colors
+    sitemap = Column(String)  # JSON-serialized list of sitemap pages
+    owner_username = Column(String)
 
 
 # Dependency
@@ -72,11 +89,12 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None):
 
 
 # FastAPI App
-app = FastAPI()
+app = FastAPI(title="FlowForge AI API Engine")
 
 # CORS Setup
 origins = [
     "http://localhost",
+    "http://localhost:8000",
     "http://localhost:8080",
     "http://localhost:3000", # Add your frontend URL here,
     "*", # WARNING:  Only for development.  Remove for production.
@@ -95,16 +113,29 @@ app.add_middleware(
 async def startup_event():
     Base.metadata.create_all(bind=engine)
 
-# Endpoints
 
-# User Registration
-from pydantic import BaseModel
-
+# Pydantic Schemas
 class UserCreate(BaseModel):
     username: str
     password: str
     email: str
 
+
+class ProjectCreate(BaseModel):
+    name: str
+    mission: str
+    persona: str
+    usp: str
+    monetization: str
+    growth: str
+    brand_tone: str
+    colors: str  # JSON representation
+    sitemap: str  # JSON representation
+
+
+# Endpoints
+
+# User Registration
 @app.post("/register", status_code=status.HTTP_201_CREATED)
 async def register_user(user: UserCreate, db: Session = Depends(get_db)):
     db_user = db.query(User).filter(User.username == user.username).first()
@@ -114,7 +145,6 @@ async def register_user(user: UserCreate, db: Session = Depends(get_db)):
     db_user = db.query(User).filter(User.email == user.email).first()
     if db_user:
         raise HTTPException(status_code=400, detail="Email already registered")
-
 
     hashed_password = get_password_hash(user.password)
     db_user = User(username=user.username, hashed_password=hashed_password, email=user.email)
@@ -169,8 +199,74 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: Session = De
 async def read_users_me(current_user: User = Depends(get_current_user)):
     return current_user
 
-# Example of another protected endpoint
-@app.get("/protected")
-async def protected_route(current_user: User = Depends(get_current_user)):
-    return {"message": f"Hello, {current_user.username}! This is a protected route."}
-```
+
+# FlowForge Projects Storage
+@app.post("/projects", status_code=status.HTTP_201_CREATED)
+async def create_project(project: ProjectCreate, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    db_project = Project(
+        name=project.name,
+        mission=project.mission,
+        persona=project.persona,
+        usp=project.usp,
+        monetization=project.monetization,
+        growth=project.growth,
+        brand_tone=project.brand_tone,
+        colors=project.colors,
+        sitemap=project.sitemap,
+        owner_username=current_user.username
+    )
+    db.add(db_project)
+    db.commit()
+    db.refresh(db_project)
+    return {"message": "Project created successfully", "project_id": db_project.id}
+
+
+@app.get("/projects")
+async def list_projects(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    projects = db.query(Project).filter(Project.owner_username == current_user.username).all()
+    return projects
+
+
+@app.get("/projects/{project_id}/export")
+async def export_project_files(project_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    project = db.query(Project).filter(Project.id == project_id, Project.owner_username == current_user.username).first()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    try:
+        colors_dict = json.loads(project.colors)
+    except Exception:
+        colors_dict = {"dark": "222 30% 8%", "light": "30 20% 98%", "primary": "250 84% 64%"}
+
+    react_code = f"""// Generated React Landing Page for {project.name}
+import React from 'react';
+import { '{ motion }' } from 'framer-motion';
+
+export default function App() {{
+  return (
+    <div className="min-h-screen bg-[#07070a] text-slate-100 font-sans antialiased">
+      <nav className="flex justify-between items-center p-6 border-b border-white/5">
+        <div className="flex items-center gap-2 font-bold text-lg text-[#9061f9]">
+          <span>⚡ {project.name}</span>
+        </div>
+      </nav>
+      <section className="px-6 py-20 text-center max-w-4xl mx-auto flex flex-col items-center gap-6">
+        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
+          {project.name}
+        </h1>
+        <p className="text-slate-400 text-sm md:text-base max-w-xl">
+          {project.mission}
+        </p>
+      </section>
+    </div>
+  );
+}}
+"""
+    return {
+        "project_name": project.name,
+        "files": {
+            "page.tsx": react_code,
+            "tailwind.config.js": f"module.exports = {{ theme: {{ extend: {{ colors: {project.colors} }} }} }}",
+            "global.css": "body { margin: 0; }"
+        }
+    }
